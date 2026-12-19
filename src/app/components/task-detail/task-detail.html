@@ -1,0 +1,42 @@
+<a class="back" routerLink="/tasks">← Retour à la liste</a>
+
+@if (loading()) {
+  <p class="state">Chargement…</p>
+} @else if (error()) {
+  <div class="state error">
+    <p>{{ error() }}</p>
+    <button type="button" class="btn" (click)="load()">Réessayer</button>
+  </div>
+} @else if (task(); as t) {
+  <article class="detail">
+    <h1 [class.done]="t.completed">{{ t.title }}</h1>
+
+    <dl>
+      <dt>Statut</dt>
+      <dd>{{ t.completed ? 'Terminée' : 'À faire' }}</dd>
+      <dt>Priorité</dt>
+      <dd>{{ priorityLabel() }}</dd>
+      <dt>Échéance</dt>
+      <dd>{{ t.dueDate ? (t.dueDate | date: 'dd/MM/yyyy') : 'Aucune' }}</dd>
+    </dl>
+
+    <div class="buttons">
+      <button type="button" class="btn" (click)="toggle()">
+        {{ t.completed ? 'Marquer à faire' : 'Marquer terminée' }}
+      </button>
+      <a class="btn" [routerLink]="['/tasks', t.id, 'edit']">Modifier</a>
+      <button type="button" class="btn danger" (click)="confirmOpen.set(true)">Supprimer</button>
+    </div>
+  </article>
+
+  @if (confirmOpen()) {
+    <app-modal (closed)="confirmOpen.set(false)">
+      <span modal-title>Supprimer la tâche ?</span>
+      <p>« {{ t.title }} » sera définitivement supprimée.</p>
+      <ng-container modal-actions>
+        <button type="button" class="btn" (click)="confirmOpen.set(false)">Annuler</button>
+        <button type="button" class="btn danger" (click)="remove()">Supprimer</button>
+      </ng-container>
+    </app-modal>
+  }
+}

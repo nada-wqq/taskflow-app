@@ -1,0 +1,53 @@
+<div class="page-head">
+  <div>
+    <h1>Mes tâches</h1>
+    <p class="summary">{{ remaining() }} à faire · {{ tasks().length }} au total</p>
+  </div>
+  <a class="btn primary" routerLink="/tasks/new">+ Nouvelle tâche</a>
+</div>
+
+<div class="filters">
+  <input type="search" placeholder="Rechercher par titre…" [(ngModel)]="query" aria-label="Rechercher" />
+
+  <select [(ngModel)]="priority" aria-label="Filtrer par priorité">
+    <option value="all">Toutes les priorités</option>
+    <option value="high">Haute</option>
+    <option value="medium">Moyenne</option>
+    <option value="low">Basse</option>
+  </select>
+
+  <label class="check-label">
+    <input type="checkbox" [(ngModel)]="showCompleted" />
+    Afficher les terminées
+  </label>
+</div>
+
+@if (loading()) {
+  <p class="state">Chargement…</p>
+} @else if (error()) {
+  <div class="state error">
+    <p>{{ error() }}</p>
+    <button type="button" class="btn" (click)="loadTasks()">Réessayer</button>
+  </div>
+} @else {
+  @for (task of filteredTasks(); track task.id) {
+    <app-task-card [task]="task" (toggled)="toggle($event)" (deleted)="askDelete($event)" />
+  } @empty {
+    @if (tasks().length === 0) {
+      <p class="state">Aucune tâche pour l’instant.</p>
+    } @else {
+      <p class="state">Aucune tâche ne correspond à votre recherche.</p>
+    }
+  }
+}
+
+@if (taskToDelete(); as task) {
+  <app-modal (closed)="cancelDelete()">
+    <span modal-title>Supprimer la tâche ?</span>
+    <p>« {{ task.title }} » sera définitivement supprimée.</p>
+    <ng-container modal-actions>
+      <button type="button" class="btn" (click)="cancelDelete()">Annuler</button>
+      <button type="button" class="btn danger" (click)="confirmDelete()">Supprimer</button>
+    </ng-container>
+  </app-modal>
+}

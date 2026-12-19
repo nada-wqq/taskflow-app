@@ -1,0 +1,46 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: #fff;
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  border-left: 5px solid var(--border);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 8%);
+  margin-bottom: 0.7rem;
+}
+.card.overdue { border-left-color: var(--danger); }
+.card.done .title { text-decoration: line-through; color: var(--muted); }
+.check { width: 1.15rem; height: 1.15rem; cursor: pointer; }
+.content { flex: 1; min-width: 0; }
+.title {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+.title:hover { color: var(--primary); }
+.meta { display: flex; gap: 0.8rem; align-items: center; margin-top: 0.3rem; font-size: 0.85rem; color: var(--muted); }
+.badge {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.badge.low { background: #dcfce7; color: #166534; }
+.badge.medium { background: #fef3c7; color: #92400e; }
+.badge.high { background: #fee2e2; color: #991b1b; }
+.due strong { color: var(--danger); }
+.actions { display: flex; gap: 0.3rem; }
+.icon-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.05rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.icon-btn:hover { background: var(--bg); color: var(--text); }
+.icon-btn.danger:hover { color: var(--danger); }

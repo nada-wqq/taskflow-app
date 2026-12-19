@@ -1,0 +1,11 @@
+<div class="backdrop" (click)="close()">
+  <div class="modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+    <h2 class="modal-title"><ng-content select="[modal-title]" /></h2>
+    <div class="modal-body">
+      <ng-content />
+    </div>
+    <div class="modal-actions">
+      <ng-content select="[modal-actions]" />
+    </div>
+  </div>
+</div>

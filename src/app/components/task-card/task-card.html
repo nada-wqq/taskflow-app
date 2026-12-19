@@ -1,0 +1,27 @@
+<article class="card" [class.done]="task().completed" [class.overdue]="isOverdue()">
+  <input
+    type="checkbox"
+    class="check"
+    [checked]="task().completed"
+    [attr.aria-label]="'Marquer terminée : ' + task().title"
+    (change)="toggled.emit(task().id)"
+  />
+
+  <div class="content">
+    <a class="title" [routerLink]="['/tasks', task().id]">{{ task().title }}</a>
+    <div class="meta">
+      <span class="badge" [class]="'badge ' + task().priority">{{ priorityLabel() | uppercase }}</span>
+      @if (task().dueDate) {
+        <span class="due">
+          Échéance : {{ task().dueDate | date: 'dd/MM/yyyy' }}
+          @if (isOverdue()) { <strong>(en retard)</strong> }
+        </span>
+      }
+    </div>
+  </div>
+
+  <div class="actions">
+    <a class="icon-btn" [routerLink]="['/tasks', task().id, 'edit']" title="Modifier">✎</a>
+    <button type="button" class="icon-btn danger" title="Supprimer" (click)="deleted.emit(task().id)">🗑</button>
+  </div>
+</article>

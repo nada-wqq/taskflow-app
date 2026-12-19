@@ -1,0 +1,41 @@
+<h1>{{ isEdit ? 'Modifier la tâche' : 'Nouvelle tâche' }}</h1>
+
+@if (loading()) {
+  <p class="state">Chargement…</p>
+} @else {
+  <form class="form" [formGroup]="form" (ngSubmit)="save()">
+    <label for="title">Titre *</label>
+    <input id="title" type="text" formControlName="title" placeholder="Ex : Lire le cours Angular" />
+    @if (form.controls.title.touched && form.controls.title.invalid) {
+      <p class="field-error">Le titre est obligatoire (3 caractères minimum).</p>
+    }
+
+    <label for="priority">Priorité</label>
+    <select id="priority" formControlName="priority">
+      <option value="low">Basse</option>
+      <option value="medium">Moyenne</option>
+      <option value="high">Haute</option>
+    </select>
+
+    <label for="dueDate">Date limite</label>
+    <input id="dueDate" type="date" formControlName="dueDate" />
+
+    @if (isEdit) {
+      <label class="check-label">
+        <input type="checkbox" formControlName="completed" />
+        Tâche terminée
+      </label>
+    }
+
+    @if (error()) {
+      <p class="field-error">{{ error() }}</p>
+    }
+
+    <div class="buttons">
+      <a class="btn" routerLink="/tasks">Annuler</a>
+      <button type="submit" class="btn primary" [disabled]="form.invalid || saving()">
+        {{ saving() ? 'Enregistrement…' : isEdit ? 'Enregistrer' : 'Ajouter' }}
+      </button>
+    </div>
+  </form>
+}

@@ -1,0 +1,9 @@
+<header class="header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/tasks">✔ {{ title }}</a>
+    <nav>
+      <a routerLink="/tasks" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Mes tâches</a>
+      <a routerLink="/tasks/new" routerLinkActive="active">Nouvelle tâche</a>
+    </nav>
+  </div>
+</header>

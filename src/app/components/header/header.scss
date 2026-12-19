@@ -1,0 +1,34 @@
+.header {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+}
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0.9rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  gap: 1.2rem;
+}
+nav a {
+  color: rgb(255 255 255 / 80%);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+nav a:hover,
+nav a.active {
+  color: #fff;
+  border-bottom-color: #fff;
+}

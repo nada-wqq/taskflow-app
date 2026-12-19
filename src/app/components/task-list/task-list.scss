@@ -1,0 +1,19 @@
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+}
+h1 { margin: 0; }
+.summary { margin: 0.2rem 0 0; color: var(--muted); }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+.filters input[type='search'] { flex: 1; min-width: 180px; }
+.check-label { display: flex; gap: 0.4rem; align-items: center; color: var(--muted); font-size: 0.9rem; }
+.state { text-align: center; color: var(--muted); padding: 2rem 0; }
+.state.error { color: var(--danger); }

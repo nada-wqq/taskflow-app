@@ -1,0 +1,16 @@
+.back { display: inline-block; margin-bottom: 1rem; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--primary); }
+.detail {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 8%);
+}
+h1 { margin-top: 0; }
+h1.done { text-decoration: line-through; color: var(--muted); }
+dl { display: grid; grid-template-columns: 110px 1fr; gap: 0.5rem 1rem; margin: 1.2rem 0; }
+dt { color: var(--muted); }
+dd { margin: 0; font-weight: 600; }
+.buttons { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.state { text-align: center; color: var(--muted); padding: 2rem 0; }
+.state.error { color: var(--danger); }
